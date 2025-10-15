@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ashwin Amirtharaj S — redroxier.site</title>
+  <meta name="description" content="Ashwin Amirtharaj S — Full Stack Developer (Cybersecurity & IoT). Projects: SPARKFIXER, MOI App, IoT Smart Systems. Portfolio: www.redroxier.site" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- AOS for simple scroll animations -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <style>
+  /* -------------------- Reset & base -------------------- */
+  :root{
+    --bg1:#0b0f1a;
+    --neon-cyan:#00ffe1;
+    --neon-pink:#ff4dff;
+    --glass: rgba(255,255,255,0.05);
+    --glass-2: rgba(255,255,255,0.06);
+    --card-radius:18px;
+    --max-width:1100px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%}
+  body{
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(1200px 700px at 10% 10%, rgba(18,13,34,0.6), transparent),
+                radial-gradient(1000px 600px at 90% 90%, rgba(12,28,64,0.6), transparent),
+                linear-gradient(180deg,#071021 0%, #0b0f1a 100%);
+    color:#e6f7ff;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* -------------------- neon animated background -------------------- */
+  .neon-layer{
+    position:fixed; inset:0; z-index:0; pointer-events:none; mix-blend-mode:screen;
+    background: linear-gradient(45deg, rgba(0,255,225,0.06), rgba(255,77,255,0.03));
+    animation: slowShift 16s linear infinite;
+  }
+  @keyframes slowShift{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+
+  /* -------------------- header -------------------- */
+  header{
+    position:fixed; top:18px; left:50%; transform:translateX(-50%); width:calc(100% - 60px);
+    max-width:var(--max-width); z-index:40; display:flex; justify-content:space-between; align-items:center;
+    padding:12px 18px; border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow:0 6px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    backdrop-filter: blur(8px);
+  }
+  .brand{display:flex; gap:12px; align-items:center}
+  .logo {
+    width:44px;height:44px;border-radius:10px; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,var(--neon-pink),var(--neon-cyan)); box-shadow: 0 6px 28px rgba(0,255,225,0.08);
+    font-weight:700; font-size:18px; color:#04040a;
+    transform: rotate(-8deg);
+  }
+  header nav a{color:#bfeff3; text-decoration:none; margin-left:18px; font-weight:600; font-size:0.95rem; opacity:0.95}
+  header nav a:hover{color:var(--neon-cyan); text-shadow: 0 0 12px rgba(0,255,225,0.18)}
+
+  /* -------------------- layout -------------------- */
+  main{position:relative; z-index:10; padding-top:110px; display:flex; flex-direction:column; gap:80px; align-items:center}
+  .wrap{width:calc(100% - 60px); max-width:var(--max-width)}
+
+  /* -------------------- hero -------------------- */
+  .hero{
+    min-height:78vh; display:flex; align-items:center; justify-content:center; text-align:center; position:relative;
+    padding:40px;
+  }
+  .hero-card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border-radius:20px; padding:36px; max-width:980px; width:100%; backdrop-filter: blur(10px);
+    box-shadow: 0 20px 60px rgba(2,8,28,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+    position:relative; overflow:hidden;
+  }
+  .hero-title{font-size:2.4rem; font-weight:700; letter-spacing:0.3px; margin-bottom:8px; color: #f3fdff;}
+  .hero-sub{font-weight:500; opacity:0.92; margin-bottom:18px}
+  .hero-meta{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:14px}
+  .pill{
+    padding:8px 14px; border-radius:999px; border:1px solid rgba(255,255,255,0.06);
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    font-weight:600; font-size:0.92rem;
+  }
+  .cta-row{margin-top:22px; display:flex; gap:12px; justify-content:center}
+  .btn{
+    padding:11px 18px; border-radius:999px; border:2px solid var(--neon-cyan); background:transparent; color:var(--neon-cyan);
+    font-weight:700; cursor:pointer; box-shadow: 0 6px 28px rgba(0,255,225,0.06);
+    transition: all .25s ease;
+  }
+  .btn.alt{border-color:var(--neon-pink); color:var(--neon-pink)}
+  .btn:hover{transform:translateY(-6px); box-shadow: 0 18px 60px rgba(0,255,225,0.12)}
+  .btn.alt:hover{box-shadow: 0 18px 60px rgba(255,77,255,0.12)}
+
+  /* neon heading */
+  .neon{
+    color:var(--neon-cyan);
+    text-shadow:
+      0 0 6px rgba(0,255,225,0.8),
+      0 0 18px rgba(0,255,225,0.35),
+      0 10px 40px rgba(0,255,225,0.04);
+  }
+
+  /* -------------------- sections -------------------- */
+  section.card-section{padding:40px 0}
+  .card-grid{
+    display:grid; grid-template-columns: repeat(3,1fr); gap:20px;
+  }
+  @media (max-width:980px){ .card-grid{grid-template-columns:repeat(2,1fr)} .hero-title{font-size:2rem} header{padding:10px 12px} }
+  @media (max-width:640px){ .card-grid{grid-template-columns:1fr} .hero{padding:18px} .hero-card{padding:20px} header{left:12px; right:12px; transform:none} }
+
+  .glass-card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius: var(--card-radius); padding:20px; min-height:140px;
+    border: 1px solid rgba(255,255,255,0.04); position:relative; overflow:hidden;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .glass-card:hover{ transform:translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.6); }
+
+  .project-title{color:var(--neon-pink); font-weight:700; margin-bottom:8px}
+  .skill-badges{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+  .badge{padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.04); font-weight:600; font-size:.86rem}
+
+  /* -------------------- neon footer -------------------- */
+  footer{
+    padding:28px 0; text-align:center; color:rgba(255,255,255,0.7); margin-top:40px;
+    border-top:1px solid rgba(255,255,255,0.02);
+  }
+
+  /* -------------------- mini cats & particles -------------------- */
+  .floating-layer{position:fixed; inset:0; pointer-events:none; z-index:1;}
+  .particle{
+    position:absolute; width:8px; height:8px; border-radius:50%; opacity:0.85;
+    box-shadow:0 0 8px rgba(255,255,255,0.06), 0 0 24px currentColor;
+  }
+  /* cat element */
+  .cat {
+    position: absolute;
+    width:56px; height:56px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    font-size:28px; user-select:none; transform:rotate(0.5deg);
+    will-change: transform, left, top;
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,0.5));
+  }
+  .cat .kitty {
+    width:44px; height:44px; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    border-radius:10px; border:1px solid rgba(255,255,255,0.04);
+    box-shadow:0 8px 24px rgba(0,0,0,0.5);
+    transform:translateY(-2px);
+  }
+
+  /* neon outlines for cats */
+  .cat.cyan .kitty{ box-shadow: 0 0 18px rgba(0,255,225,0.14), inset 0 1px 0 rgba(255,255,255,0.02)}
+  .cat.pink .kitty{ box-shadow: 0 0 18px rgba(255,77,255,0.12), inset 0 1px 0 rgba(255,255,255,0.02)}
+
+  /* tiny glow trail */
+  .trail{ position:absolute; width:6px; height:6px; border-radius:50%; opacity:0.9; }
+
+  /* make sure foreground content sits above */
+  .content-front{position:relative; z-index:20}
+
+  /* small utilities */
+  .row{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+  .muted{color:rgba(255,255,255,0.65)}
+  .section-title{font-size:1.4rem; font-weight:700; margin-bottom:12px; letter-spacing:0.8px}
+  </style>
+</head>
+<body>
+
+  <!-- Neon animated gradient -->
+  <div class="neon-layer"></div>
+
+  <!-- Floating cats & particles layer -->
+  <div class="floating-layer" id="floatingLayer"></div>
+
+  <header class="content-front" role="banner">
+    <div class="brand">
+      <div class="logo">RR</div>
+      <div>
+        <div style="font-weight:800; letter-spacing:0.6px">redroxier.site</div>
+        <div style="font-size:.78rem; color:rgba(255,255,255,0.6)">www.redroxier.site • Ashwin Amirtharaj S</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="content-front">
+    <div class="wrap">
+
+      <!-- HERO -->
+      <section id="home" class="hero" data-aos="fade-up">
+        <div class="hero-card" data-aos="zoom-in">
+          <div style="display:flex; gap:22px; align-items:center; justify-content:center; flex-direction:column;">
+            <div style="max-width:880px">
+              <div class="hero-title neon">Hi — I'm Ashwin Amirtharaj S</div>
+              <div class="hero-sub">Full Stack Developer • Cybersecurity & IoT student • ML & Cloud tinkerer</div>
+              <div class="hero-meta row" aria-hidden>
+                <div class="pill">B.Tech CSE (Cybersecurity & IoT) — Sri Ramachandra</div>
+                <div class="pill">React • Node • Python • Raspberry Pi</div>
+                <div class="pill">MOI App • SPARKFIXER • IoT Smart Systems</div>
+              </div>
+              <div class="cta-row">
+                <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">See Projects</button>
+                <a class="btn alt" href="#contact">Contact Me</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="card-section" data-aos="fade-up">
+        <div class="section-title">Selected Projects & Research</div>
+        <div class="card-grid">
+          <article class="glass-card" data-aos="fade-right">
+            <div class="project-title">SPARKFIXER — Service Booking Platform</div>
+            <div class="muted">Mar 2024 • Chennai</div>
+            <p>Designed a full-stack booking platform (HTML5, CSS3, PHP, MySQL). Built authentication & session management. Result: reduced booking time by ~40% and increased sign-ups by 200% through improved UX.</p>
+            <div class="skill-badges">
+              <span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">PHP</span><span class="badge">MySQL</span>
+            </div>
+          </article>
+
+          <article class="glass-card" data-aos="fade-up">
+            <div class="project-title">MOI App — RSVP & Gift Collection</div>
+            <div class="muted">Sep 2024 • Chennai</div>
+            <p>React Native frontend, Express backend, MongoDB database, deployed with AWS Lambda. Implemented OTP-based auth with Amazon SNS and scalable gift-tracking workflows.</p>
+            <div class="skill-badges">
+              <span class="badge">React Native</span><span class="badge">Express</span><span class="badge">MongoDB</span><span class="badge">AWS</span>
+            </div>
+          </article>
+
+          <article class="glass-card" data-aos="fade-left">
+            <div class="project-title">IoT Smart Systems — Traffic & Weather</div>
+            <div class="muted">Feb 2025 • Chennai</div>
+            <p>Prototyped density-based smart traffic control (IR/ultrasonic sensors, MQTT). Built Raspberry Pi weather forecasting tool using DHT22/BMP180 sensors + ML models (regression, trees). Added emergency vehicle priority and cloud dashboards.</p>
+            <div class="skill-badges">
+              <span class="badge">Raspberry Pi</span><span class="badge">MQTT</span><span class="badge">ML</span><span class="badge">IoT</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="card-section" data-aos="fade-up">
+        <div class="section-title">Skills & Tools</div>
+        <div class="card-grid" style="grid-template-columns:repeat(2,1fr)">
+          <div class="glass-card" data-aos="fade-right">
+            <h3 style="color:var(--neon-cyan)">Core Development</h3>
+            <p class="muted">Experienced building full-stack apps and IoT prototypes with modern tools.</p>
+            <div style="margin-top:12px" class="skill-badges">
+              <span class="badge">Python</span><span class="badge">Java</span><span class="badge">React</span><span class="badge">Node.js</span><span class="badge">Express</span>
+              <span class="badge">MongoDB</span><span class="badge">SQL</span><span class="badge">PHP</span>
+            </div>
+          </div>
+
+          <div class="glass-card" data-aos="fade-left">
+            <h3 style="color:var(--neon-pink)">Cloud, Tools & Hardware</h3>
+            <p class="muted">Cloud services, Dev tools, and embedded platforms used in projects.</p>
+            <div style="margin-top:12px" class="skill-badges">
+              <span class="badge">AWS Lambda</span><span class="badge">SNS</span><span class="badge">Arduino</span><span class="badge">Raspberry Pi</span><span class="badge">XAMPP</span>
+              <span class="badge">Tableau</span><span class="badge">Git</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="card-section" data-aos="fade-up">
+        <div style="display:flex; gap:20px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:260px">
+            <div class="section-title">About</div>
+            <p class="muted">B.Tech in Computer Science (Cybersecurity & IoT) — Sri Ramachandra Institute (2022–2026). Enthusiastic intern-level developer focused on secure, scalable web and IoT systems. Passionate about building tools that bridge the physical and digital world.</p>
+
+            <div style="margin-top:16px">
+              <strong>Languages</strong>
+              <div class="muted" style="margin-top:6px">English (Proficient) • Tamil (Native) • Hindi (Intermediate)</div>
+            </div>
+
+            <div style="margin-top:14px">
+              <strong>Key Achievements</strong>
+              <ul class="muted" style="margin-top:8px; line-height:1.5">
+                <li>Reduced service booking time by 40% and boosted sign-ups by 200% (SPARKFIXER).</li>
+                <li>Improved app performance by 50% via DB optimization and refactoring (MOI App).</li>
+                <li>Developed IoT traffic & weather prototypes with ML forecasting and emergency priority.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="flex:1; min-width:260px">
+            <div class="section-title">Personal Interests & Hobbies</div>
+            <div class="muted" style="line-height:1.6">
+              <ul>
+                <li><strong>AI / ML Research & Tinkering:</strong> experimenting with small models & Raspberry Pi deployments.</li>
+                <li><strong>Cinematography & Camera Tech:</strong> learning composition, shutter/ISO control, and practical filmmaking.</li>
+                <li><strong>Music:</strong> exploring production and listening across genres.</li>
+                <li><strong>Photography:</strong> street & portrait practice.</li>
+                <li><strong>Electronics & IoT hardware:</strong> Arduino/RPi projects and sensor integration.</li>
+                <li><strong>Gaming & Reading:</strong> strategy games and technical books.</li>
+              </ul>
+            </div>
+            <div style="margin-top:18px">
+              <a href="https://www.linkedin.com/in/ashwin-amirtharaj-s" target="_blank" class="pill">LinkedIn</a>
+              <a href="mailto:ashwinamirtharaj.s@gmail.com" class="pill" style="margin-left:8px">Email</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="card-section" data-aos="fade-up">
+        <div class="section-title">Contact</div>
+        <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
+          <div style="flex:1; min-width:280px">
+            <div class="glass-card">
+              <h3 class="muted">Get in touch</h3>
+              <p class="muted">Email: <a href="mailto:ashwinamirtharaj.s@gmail.com" style="color:var(--neon-cyan)">ashwinamirtharaj.s@gmail.com</a></p>
+              <p class="muted">Phone: <strong>+91 7871132805</strong></p>
+              <p class="muted">Location: Chennai, India</p>
+              <div style="margin-top:10px">
+                <a class="btn" href="https://www.linkedin.com/in/ashwin-amirtharaj-s" target="_blank">LinkedIn</a>
+                <a class="btn alt" href="#home" style="margin-left:8px">Back to top</a>
+              </div>
+            </div>
+          </div>
+
+          <div style="flex:1; min-width:260px">
+            <div class="glass-card">
+              <h3 style="color:var(--neon-pink)">Quick Message</h3>
+              <form onsubmit="event.preventDefault(); alert('Thanks — message simulated. Replace with real backend or form service.');">
+                <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px">
+                  <input type="text" placeholder="Your name" required style="padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit">
+                  <input type="email" placeholder="Email" required style="padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit">
+                  <textarea placeholder="Message" rows="4" style="padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:inherit"></textarea>
+                  <button class="btn" type="submit">Send</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        © 2025 • redroxier.site • Ashwin Amirtharaj S
+      </footer>
+    </div>
+  </main>
+
+  <!-- Scripts: AOS + Floating cats & particles -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration:900, once:true, easing:'ease-out-cubic' });
+
+    /* -------------------- Floating cats + particles system -------------------- */
+    (function(){
+      const layer = document.getElementById('floatingLayer');
+      const W = window.innerWidth, H = window.innerHeight;
+
+      // create some neon particles
+      for(let i=0;i<28;i++){
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const color = (Math.random()>0.5)?'rgba(0,255,225,0.9)':'rgba(255,77,255,0.9)';
+        p.style.background = color;
+        p.style.left = (Math.random()*100)+'%';
+        p.style.top = (Math.random()*100)+'%';
+        p.style.width = (4+Math.random()*12)+'px';
+        p.style.height = p.style.width;
+        p.style.opacity = 0.6 + Math.random()*0.4;
+        p.style.color = (Math.random()>0.5)?'rgba(0,255,225,0.9)':'rgba(255,77,255,0.9)';
+        layer.appendChild(p);
+        animateParticle(p);
+      }
+
+      // create mini cats
+      const catEmojis = ['😺','😸','😻','🐱'];
+      for(let c=0;c<6;c++){
+        spawnCat();
+      }
+
+      function spawnCat(){
+        const el = document.createElement('div');
+        el.className = 'cat ' + (Math.random()>0.5 ? 'cyan' : 'pink');
+        const kitty = document.createElement('div');
+        kitty.className = 'kitty';
+        kitty.innerText = catEmojis[Math.floor(Math.random()*catEmojis.length)];
+        el.appendChild(kitty);
+
+        layer.appendChild(el);
+        randomizeCat(el);
+
+        // gently bob / teleport every few seconds
+        setInterval(()=> randomizeCat(el), 4000 + Math.random()*6000);
+      }
+
+      function randomizeCat(el){
+        const startX = Math.random()*100; // percent
+        const startY = 10 + Math.random()*70; // keep within view
+        const speed = 8000 + Math.random()*9000;
+        el.style.left = startX + '%';
+        el.style.top = startY + '%';
+        el.style.transform = `translate(-50%,-50%) scale(${0.9 + Math.random()*0.25}) rotate(${(Math.random()*8-4)}deg)`;
+        el.style.transition = 'left ' + (speed/1000) + 's linear, top ' + (speed/1000) + 's linear, transform 1s ease';
+        // add a tiny trail
+        let trail = document.createElement('div');
+        trail.className = 'trail';
+        trail.style.left = el.style.left;
+        trail.style.top = el.style.top;
+        trail.style.background = (Math.random()>0.5)?'rgba(0,255,225,0.12)':'rgba(255,77,255,0.12)';
+        layer.appendChild(trail);
+        setTimeout(()=> trail.remove(), speed/2 + 400);
+      }
+
+      function animateParticle(p){
+        const toX = Math.random()*100;
+        const toY = Math.random()*100;
+        const dur = 6000 + Math.random()*12000;
+        p.style.left = toX + '%';
+        p.style.top  = toY + '%';
+        p.style.transition = 'left ' + (dur/1000) + 's linear, top ' + (dur/1000) + 's linear';
+        setTimeout(()=> animateParticle(p), dur + Math.random()*8000);
+      }
+
+      // resize handling: minimal (positions in % so okay)
+      window.addEventListener('resize', ()=>{});
+    })();
+  </script>
+</body>
+</html>
